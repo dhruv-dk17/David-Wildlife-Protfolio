@@ -157,12 +157,12 @@ function renderGallery(filter = 'all') {
 }
 
 const SKILL_PREVIEW_IMAGES = [
-  '/images/hawk-landing.jpg',
-  '/images/grizzly-bear.jpg',
-  '/images/fox-branch.jpg',
-  '/images/forest-deer-rays.jpg',
-  '/images/warbler-hd.jpg',
-  '/images/rainforest-mist.jpg'
+  './images/hawk-landing.jpg',
+  './images/grizzly-bear.jpg',
+  './images/fox-branch.jpg',
+  './images/forest-deer-rays.jpg',
+  './images/warbler-hd.jpg',
+  './images/rainforest-mist.jpg'
 ];
 
 function renderSkills() {
@@ -175,11 +175,15 @@ function renderSkills() {
   grid.innerHTML = TECHNICAL_SKILLS.map(
     (skill, idx) => `
       <button type="button" class="skill-row ${idx === 0 ? 'is-active' : ''}" data-skill-idx="${idx}">
+        <div class="skill-mobile-media">
+          <img src="${SKILL_PREVIEW_IMAGES[idx % SKILL_PREVIEW_IMAGES.length]}" alt="${skill.title}" loading="lazy" decoding="async" />
+        </div>
         <span class="skill-row-left">
           <span class="skill-num">0${idx + 1}</span>
           <span class="skill-title">${skill.title}</span>
         </span>
         <span class="skill-tag">${skill.level}</span>
+        <p class="skill-mobile-desc">${skill.detail}</p>
       </button>
     `
   ).join('');
@@ -209,6 +213,9 @@ function renderProjects() {
   list.innerHTML = PROJECTS.map(
     (proj, idx) => `
       <article class="project-row ${idx === 0 ? 'is-active' : ''}" data-story-idx="${idx}">
+        <div class="project-mobile-media">
+          <img src="${proj.image}" alt="${proj.title}" style="${proj.pos ? `object-position: ${proj.pos};` : ''}" loading="lazy" decoding="async" />
+        </div>
         <div class="project-row-head">
           <span class="project-tag">${proj.tag}</span>
           <span class="project-metric">${proj.metrics}</span>
@@ -403,11 +410,11 @@ function initNavigation() {
 // 4. Slow 5-Photo Camera Shutter Preloader (3.2s) + Hero Entrance
 // ---------------------------------------------------------------------------
 const LOADER_FRAMES = [
-  { src: '/images/grizzly-bear.jpg', exif: '600mm · f/4.0 · 1/1250s', pos: 'center center' },
-  { src: '/images/wildlife-featured.jpg', exif: '400mm · f/2.8 · 1/1600s', pos: 'center 18%' },
-  { src: '/images/great-grey-owl.jpg', exif: '400mm · f/2.8 · 1/800s', pos: 'center 18%' },
-  { src: '/images/forest-deer-rays.jpg', exif: '70-200mm · f/4.0 · 1/500s', pos: 'center center' },
-  { src: '/images/hawk-landing.jpg', exif: '500mm · f/4.0 · 1/2500s', pos: 'center center' }
+  { src: './images/grizzly-bear.jpg', exif: '600mm · f/4.0 · 1/1250s', pos: 'center center' },
+  { src: './images/wildlife-featured.jpg', exif: '400mm · f/2.8 · 1/1600s', pos: 'center 18%' },
+  { src: './images/great-grey-owl.jpg', exif: '400mm · f/2.8 · 1/800s', pos: 'center 18%' },
+  { src: './images/forest-deer-rays.jpg', exif: '70-200mm · f/4.0 · 1/500s', pos: 'center center' },
+  { src: './images/hawk-landing.jpg', exif: '500mm · f/4.0 · 1/2500s', pos: 'center center' }
 ];
 
 function initChoreography() {
