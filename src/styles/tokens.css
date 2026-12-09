@@ -1,0 +1,41 @@
+:root {
+  /* Rich Editorial Charcoal & Archival Ivory Palette (Inspired by Spoils Trophy & Kavieng) */
+  --bg-base: #131412;
+  --bg-surface: #1B1D1A;
+  --bg-elevated: #232622;
+  --bg-glass: rgba(19, 20, 18, 0.88);
+
+  --text-primary: #F2EFE9;
+  --text-secondary: #A6ABA4;
+  --text-muted: #70756E;
+
+  --border-subtle: rgba(242, 239, 233, 0.10);
+  --border-default: rgba(242, 239, 233, 0.20);
+  --border-rim: rgba(242, 239, 233, 0.32);
+
+  /* Warm Ochre / Copper Accent */
+  --accent: #D4894A;
+  --accent-hover: #E29B5E;
+  --accent-soft: rgba(212, 137, 74, 0.14);
+  --accent-border: rgba(212, 137, 74, 0.42);
+
+  --semantic-success: #5DA87E;
+  --semantic-error: #D96B5E;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Outfit', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Sharp Architectural Radii */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+
+  /* Z-index Scale */
+  --z-base: 1;
+  --z-overlay: 20;
+  --z-nav: 40;
+  --z-modal: 50;
+}
