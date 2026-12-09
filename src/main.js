@@ -1,4 +1,8 @@
 import { animate, createTimeline, stagger } from 'animejs';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 import {
   createIcons,
   Aperture,
@@ -565,6 +569,52 @@ function initChoreography() {
   );
 
   animTargets.forEach((el) => animObserver.observe(el));
+  initMobileSkillsHorizontalScroll();
+}
+
+function initMobileSkillsHorizontalScroll() {
+  const section = document.getElementById('skills');
+  const container = section?.querySelector('.skills-interactive');
+  const track = document.getElementById('skills-grid');
+  if (!section || !container || !track) return;
+
+  const mm = gsap.matchMedia();
+  mm.add('(max-width: 1024px)', () => {
+    const getDistance = () => Math.max(0, track.scrollWidth - container.clientWidth);
+    if (getDistance() <= 0) return;
+
+    const tween = gsap.to(track, {
+      x: () => -getDistance(),
+      ease: 'none',
+      scrollTrigger: {
+        trigger: section,
+        start: 'top top',
+        end: () => `+=${getDistance()}`,
+        pin: true,
+        scrub: 0.6,
+        invalidateOnRefresh: true,
+        anticipatePin: 1,
+        onUpdate: (self) => {
+          const rows = track.querySelectorAll('.skill-row');
+          if (!rows.length) return;
+          const activeIdx = Math.min(
+            rows.length - 1,
+            Math.max(0, Math.round(self.progress * (rows.length - 1)))
+          );
+          rows.forEach((r, i) => r.classList.toggle('is-active', i === activeIdx));
+          const bar = section.querySelector('.skills-mobile-progress-fill');
+          if (bar) bar.style.transform = `scaleX(${self.progress})`;
+        }
+      }
+    });
+
+    return () => {
+      tween.kill();
+      gsap.set(track, { clearProps: 'transform' });
+    };
+  });
+
+  window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
 
 // ---------------------------------------------------------------------------
